@@ -1,0 +1,15 @@
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock
+.DS_Store
+*.iml
+.idea/
+fixtures/*/build/
+fixtures/*/.dart_tool/
+fixtures/*/.flutter-plugins
+fixtures/*/.flutter-plugins-dependencies
+fixtures/*/test/screen_catalog.dart
+
+!fixtures/media/test/screen_catalog.dart

@@ -1,0 +1,16 @@
+{
+  "machine": "Apple M1, macOS 27.2.1",
+  "command": "dart run screen_catalog --state all --device phone,tablet,android --jobs 2 --baseline <baseline-frames> --fail-on-diff --json --out build/lane_s_pixelcheck",
+  "exit_code": 0,
+  "totals": {
+    "planned": 144,
+    "rendered": 144,
+    "reused": 0,
+    "errors": 0,
+    "warnings": 0,
+    "changed": 0,
+    "ms": 12083,
+    "wall_ms": 13852
+  },
+  "all_frame_diff_ratios_zero": true
+}

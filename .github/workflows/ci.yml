@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Colour emoji font (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-color-emoji
+      - run: flutter pub get
+      - name: Warm example and media fixture dependencies
+        run: |
+          (cd example && flutter pub get)
+          (cd fixtures/media && flutter pub get)
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test --exclude-tags e2e
+      - run: flutter test --tags e2e
+      - name: Render the example
+        working-directory: example
+        run: |
+          flutter pub get
+          dart run screen_catalog --state all --frame
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: example-screens-${{ matrix.os }}
+          path: example/build/screen_catalog
+      - name: Publish dry-run
+        run: |
+          git checkout -- analysis_options.yaml example/analysis_options.yaml
+          dart pub publish --dry-run

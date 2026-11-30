@@ -1,0 +1,39 @@
+name: screen_catalog
+description: >-
+  Render every screen of a Flutter app to PNG inside flutter test: themes,
+  states, devices, locales, a contact sheet, an HTML gallery and store sizes.
+  No simulator.
+version: 0.2.1
+homepage: https://screencatalog.krishnac7.com/
+documentation: https://screencatalog.krishnac7.com/
+repository: https://github.com/krishnac7/screenCatalog
+issue_tracker: https://github.com/krishnac7/screenCatalog/issues
+topics:
+  - testing
+  - screenshot
+  - golden
+  - cli
+  - tooling
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+
+executables:
+  screen_catalog:
+  sc:
+
+screenshots:
+  - description: Contact sheet rendered from the example app in one command.
+    path: doc/contact_sheet.png
+  - description: Store images with captions at the sizes the App Store and Google Play ask for.
+    path: doc/store.png

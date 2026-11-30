@@ -1,0 +1,28 @@
+name: Bug report
+description: A frame is wrong, missing, or the tool failed.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, what you got. Attach the frame if a picture is wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: manifest
+    attributes:
+      label: manifest.json (or the relevant frame entry)
+      render: json
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Output of `dart run screen_catalog --version` and `flutter --version`, and your OS.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Smallest catalog that shows it
+      render: dart

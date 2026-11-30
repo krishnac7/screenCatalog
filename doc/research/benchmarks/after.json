@@ -1,0 +1,200 @@
+[
+  {
+    "run": 1,
+    "jobs": 1,
+    "frames": 144,
+    "timing": {
+      "tool_ms": 367,
+      "boot_ms": 1742,
+      "frames_ms": 11220,
+      "sheet_ms": 2077,
+      "wall_ms": 16441,
+      "jobs": 1
+    },
+    "external_wall_ms": 16563,
+    "phases_us": {
+      "settle_us": 939864,
+      "raster_us": 693266,
+      "readback_us": 793778,
+      "png_us": 1812790,
+      "hash_us": 3341700
+    },
+    "png_bytes": 25124896
+  },
+  {
+    "run": 1,
+    "jobs": 2,
+    "frames": 144,
+    "timing": {
+      "tool_ms": 452,
+      "boot_ms": 1909,
+      "frames_ms": 15483,
+      "sheet_ms": 2156,
+      "wall_ms": 13129,
+      "jobs": 2
+    },
+    "external_wall_ms": 13406,
+    "phases_us": {
+      "settle_us": 1505040,
+      "raster_us": 832891,
+      "readback_us": 913152,
+      "png_us": 2103439,
+      "hash_us": 4353200
+    },
+    "png_bytes": 25124896
+  },
+  {
+    "run": 1,
+    "jobs": 4,
+    "frames": 144,
+    "timing": {
+      "tool_ms": 501,
+      "boot_ms": 3419,
+      "frames_ms": 61208,
+      "sheet_ms": 2451,
+      "wall_ms": 23441,
+      "jobs": 4
+    },
+    "external_wall_ms": 23800,
+    "phases_us": {
+      "settle_us": 8974020,
+      "raster_us": 3020262,
+      "readback_us": 3426185,
+      "png_us": 6730106,
+      "hash_us": 11378470
+    },
+    "png_bytes": 25124896
+  },
+  {
+    "run": 2,
+    "jobs": 1,
+    "frames": 144,
+    "timing": {
+      "tool_ms": 520,
+      "boot_ms": 3197,
+      "frames_ms": 14644,
+      "sheet_ms": 2221,
+      "wall_ms": 21831,
+      "jobs": 1
+    },
+    "external_wall_ms": 22162,
+    "phases_us": {
+      "settle_us": 1438311,
+      "raster_us": 879613,
+      "readback_us": 934149,
+      "png_us": 2195650,
+      "hash_us": 4152687
+    },
+    "png_bytes": 25124896
+  },
+  {
+    "run": 2,
+    "jobs": 2,
+    "frames": 144,
+    "timing": {
+      "tool_ms": 372,
+      "boot_ms": 1975,
+      "frames_ms": 16465,
+      "sheet_ms": 1818,
+      "wall_ms": 13316,
+      "jobs": 2
+    },
+    "external_wall_ms": 13539,
+    "phases_us": {
+      "settle_us": 1738726,
+      "raster_us": 925124,
+      "readback_us": 947143,
+      "png_us": 2204363,
+      "hash_us": 4609878
+    },
+    "png_bytes": 25124896
+  },
+  {
+    "run": 2,
+    "jobs": 4,
+    "frames": 144,
+    "timing": {
+      "tool_ms": 410,
+      "boot_ms": 1827,
+      "frames_ms": 25076,
+      "sheet_ms": 1848,
+      "wall_ms": 11244,
+      "jobs": 4
+    },
+    "external_wall_ms": 11433,
+    "phases_us": {
+      "settle_us": 2752192,
+      "raster_us": 1311217,
+      "readback_us": 1139688,
+      "png_us": 3146594,
+      "hash_us": 5932058
+    },
+    "png_bytes": 25124896
+  },
+  {
+    "run": 3,
+    "jobs": 1,
+    "frames": 144,
+    "timing": {
+      "tool_ms": 417,
+      "boot_ms": 1615,
+      "frames_ms": 10666,
+      "sheet_ms": 1739,
+      "wall_ms": 15369,
+      "jobs": 1
+    },
+    "external_wall_ms": 15580,
+    "phases_us": {
+      "settle_us": 920860,
+      "raster_us": 672614,
+      "readback_us": 761162,
+      "png_us": 1683056,
+      "hash_us": 3243949
+    },
+    "png_bytes": 25124896
+  },
+  {
+    "run": 3,
+    "jobs": 2,
+    "frames": 144,
+    "timing": {
+      "tool_ms": 314,
+      "boot_ms": 1651,
+      "frames_ms": 16407,
+      "sheet_ms": 1956,
+      "wall_ms": 13201,
+      "jobs": 2
+    },
+    "external_wall_ms": 13286,
+    "phases_us": {
+      "settle_us": 1672776,
+      "raster_us": 914758,
+      "readback_us": 1139158,
+      "png_us": 2234994,
+      "hash_us": 4421837
+    },
+    "png_bytes": 25124896
+  },
+  {
+    "run": 3,
+    "jobs": 4,
+    "frames": 144,
+    "timing": {
+      "tool_ms": 480,
+      "boot_ms": 2069,
+      "frames_ms": 26530,
+      "sheet_ms": 1889,
+      "wall_ms": 12062,
+      "jobs": 4
+    },
+    "external_wall_ms": 12312,
+    "phases_us": {
+      "settle_us": 2865536,
+      "raster_us": 1347266,
+      "readback_us": 1226905,
+      "png_us": 3071936,
+      "hash_us": 5950327
+    },
+    "png_bytes": 25124896
+  }
+]

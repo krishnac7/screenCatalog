@@ -1,0 +1,47 @@
+name: Screen Catalog for Flutter
+description: Render the screens of a Flutter app to PNG inside flutter test and upload them as an artifact.
+author: the screen_catalog authors
+branding:
+  icon: grid
+  color: gray-dark
+inputs:
+  args:
+    description: JSON array of arguments, for example ["--changed", "--base", "origin/main"].
+    required: false
+    default: '[]'
+  working-directory:
+    description: Root of the Flutter app.
+    required: false
+    default: '.'
+  artifact-name:
+    description: Name of the uploaded artifact. Empty skips the upload.
+    required: false
+    default: screens
+outputs:
+  exit-code:
+    description: Exit code of the tool (0 ok, 1 frame errors, 3 nothing to render, 4 differs, 5 could not run).
+    value: ${{ steps.render.outputs.exit-code }}
+runs:
+  using: composite
+  steps:
+    - id: render
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        SCREEN_CATALOG_ARGS: ${{ inputs.args }}
+      run: |
+        python3 - <<'PYTHON'
+        import json, os, subprocess
+        args = json.loads(os.environ['SCREEN_CATALOG_ARGS'])
+        if not isinstance(args, list) or not all(isinstance(a, str) for a in args):
+            raise SystemExit('args must be a JSON array of strings')
+        code = subprocess.run(['dart', 'run', 'screen_catalog', *args], shell=False).returncode
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+            output.write(f'exit-code={code}\n')
+        raise SystemExit(code)
+        PYTHON
+    - if: always() && inputs.artifact-name != ''
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ inputs.working-directory }}/build/screen_catalog

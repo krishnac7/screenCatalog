@@ -1,0 +1,21 @@
+name: fx_riverpod
+description: Fixture for screen_catalog.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.6.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  screen_catalog:
+    path: ../..
+
+flutter:
+  uses-material-design: true

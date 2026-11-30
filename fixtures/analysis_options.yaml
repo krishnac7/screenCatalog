@@ -1,0 +1,4 @@
+# Fixtures are minimal on purpose; the package lints do not apply here.
+analyzer:
+  errors:
+    unused_import: ignore

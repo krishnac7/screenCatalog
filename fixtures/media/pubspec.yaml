@@ -1,0 +1,30 @@
+name: catalog_media_fixture
+publish_to: none
+environment:
+  sdk: ^3.6.0
+  flutter: '>=3.27.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  cached_network_image: 3.4.1
+  flutter_svg: 2.0.17
+  flutter_map: 7.0.2
+  latlong2: 0.9.1
+  lottie: 3.3.1
+  screen_catalog:
+    path: ../..
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/sample.svg
+    - assets/pulse.json
+  fonts:
+    - family: CatalogText
+      fonts:
+        - asset: assets/CatalogText.ttf
+    - family: CatalogIcons
+      fonts:
+        - asset: assets/CatalogIcons.otf

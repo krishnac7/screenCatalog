@@ -1,0 +1,30 @@
+# screenCatalog
+
+> Render Flutter screens, states, light/dark themes, devices, locales, and App Store/Play Store screenshots to PNG inside `flutter test` in ~15 seconds without a simulator, with an offline HTML gallery, pixel diffs, and compact `manifest.json` that saves coding-agent vision tokens. Flutter SDK only at runtime (`flutter_lints` in `dev_dependencies`).
+
+## Quickstart & CLI
+
+- [Project Homepage & Overview](https://screencatalog.krishnac7.com/): Landing page, feature overview, comparison, and limits.
+- [Live 48-Frame Example Gallery](https://screencatalog.krishnac7.com/demo/): Interactive offline HTML gallery generated from the bundled example app.
+- [Full Single-File LLM Reference](https://screencatalog.krishnac7.com/llms-full.txt): Complete documentation, CLI flags, exit codes, JSON schema, and catalog API in one file.
+- [README](https://raw.githubusercontent.com/krishnac7/screenCatalog/main/README.md): Setup, catalog authoring, state management examples, store screenshots, and limits.
+
+## Agent Integration
+
+- [Agent Skill (SKILL.md)](https://raw.githubusercontent.com/krishnac7/screenCatalog/main/skills/screen-catalog/SKILL.md): Standard Agent Skills file (`npx skills add krishnac7/screenCatalog`).
+- [AGENTS.md Snippet](https://raw.githubusercontent.com/krishnac7/screenCatalog/main/tool/agents/AGENTS_SNIPPET.md): Drop-in instructions for coding agents in Flutter repositories.
+
+## Exit Codes
+
+- `0`: Every planned frame rendered without errors.
+- `1`: At least one frame recorded an error (exception, error widget, or route redirect mismatch).
+- `2`: Invalid command-line arguments.
+- `3`: Nothing to render (no screens found, filter matched nothing, or starter catalog needs dependency fakes).
+- `4`: `--fail-on-diff` detected pixel differences against the baseline.
+- `5`: `flutter test` failed to compile or run.
+
+## Honest Limits & Security
+
+- [App-Shape Compatibility Matrix](https://raw.githubusercontent.com/krishnac7/screenCatalog/main/doc/compatibility.md): First-run results across `setState`, `CupertinoApp`, `go_router`, `Riverpod`, `provider`, `bloc`, and `get_it`.
+- [Media & Platform View Rendering](https://raw.githubusercontent.com/krishnac7/screenCatalog/main/doc/research/media_rendering.md): Offline stand-ins vs native captures for network images, maps, SVG, Lottie, and `CachedNetworkImage`.
+- [Security Policy](https://raw.githubusercontent.com/krishnac7/screenCatalog/main/SECURITY.md): Execution boundary, offline network defaults, and define redaction.

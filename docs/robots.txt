@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://screencatalog.krishnac7.com/sitemap.xml

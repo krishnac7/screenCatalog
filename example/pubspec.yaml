@@ -1,0 +1,22 @@
+name: plot_journal
+description: Example app for screen_catalog. A small garden journal.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  screen_catalog:
+    path: ..
+
+flutter:
+  uses-material-design: true

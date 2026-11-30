@@ -1,0 +1,33 @@
+{
+  "machine": "Apple M1, macOS 27.2.1",
+  "flutter": "3.41.4",
+  "full_suite_passed": 85,
+  "files": {
+    "lib/screen_catalog.dart": "d5279551ba77e0bc5b26e13a2d51641b85a6eb83481d8d82db2be50154760b12",
+    "lib/src/changed.dart": "118ab903dc5574c33c9a6fe8e791d279952f63e28c311178888daad1a0d6c845",
+    "lib/src/cli.dart": "444ea1adfa4dd00527d0c9dcc8471451e6183c0baabd2f36f4390ddbf9574bdd",
+    "lib/src/compose.dart": "e6eb0d3200b42eed9202c64faa554784e1e80996dd440e9911244e626168c59f",
+    "lib/src/config.dart": "3865e21b2ceea9b3826991b6f713ad5d1c9e4117027951fe28f8fb428f5249ea",
+    "lib/src/discovery.dart": "2bebb0bb7b6714adbca8013530d71b9b28eb20f543f6ed56454341fc8eaeff80",
+    "lib/src/fonts.dart": "fb57e1f648c7f0ec54b6618787c1d094e24cc0194367408b95df6333dce6cacb",
+    "lib/src/gallery.dart": "124c9fbc2e3d1489629f13ca349a83e8b7ffb2182776ca9655774053cf31fdb9",
+    "lib/src/incremental.dart": "c2d8ea058178bd94a9749bdd210fdefc80ba1fabf840e7e5a0a9f550ec149733",
+    "lib/src/model.dart": "17e397098356b2379b919038303d76b54df55c2f0e7e732de316d6a5dbec91a3",
+    "lib/src/png.dart": "57f3344524312be98a1dad55bc0f2e42b453e78f8669920bbd483c16da13ac36",
+    "lib/src/render.dart": "ab7c54530a34438cece39e30d49858ba44011f4798b4d84bcbf1cb8e837abaad",
+    "lib/src/runner.dart": "d29641b82aeaa3682bebe92842f0277587fb02216d5d8435fbdbb5f3092a0abf",
+    "lib/src/shard.dart": "84400969e6d1c5bb14b6cbc437878c2be5789dfe550be6f7eac2ab1c3a9dc182",
+    "lib/src/stores.dart": "e0364486bae56c74789b71699994f30dd8d501e8e5f3f573dee5efd3a56bf57b",
+    "lib/src/timing.dart": "3acacbd76393ab7ba9f3531fa35259efd84398601f6fbd880e0d6e4cdd848711",
+    "pubspec.yaml": "971ecf65a211946d7900645de1b52a221b093f39e7d700642cf062d37903a058",
+    "test/cli_test.dart": "7e548af2699f79e9a59ac0318ffe57698e57721e68b93afdc0cc20d4411ff0c1",
+    "test/discovery_test.dart": "dd8f573e3d31ed097fdf510924120a70aad3bc292e68cbe2b3022b037e3c8359",
+    "test/example_e2e_test.dart": "c05a0fc282c05f8768a5092fe0b15dd5434db58f42723a86f18e9cca2f779274",
+    "test/incremental_test.dart": "0facb25a49964a28c8c7608e16cf2f6e2105eff9ca4282ce27af9a1b86b77178",
+    "test/pure_test.dart": "05d66eb9b536601dc9ea67343502d1602839120e2ec4c87a5f29bcd31f72da7c",
+    "test/render_test.dart": "8ce263b10533332443c6753ff6f322bbd32702a834176cbafd41b28d256b088b",
+    "test/rgba_png_test.dart": "ac0df6811aa8b2c0717bc984c5173cacc075389a1d6b645c36a2e9be85c11fa5",
+    "test/shard_test.dart": "bae2d504501deccc09cd077b247e82f1e626f7c311c32bd2ca11e1c277d9d3b5",
+    "test/speed_test.dart": "3c8b86a678ff93c1b7e054decf513fa26a60d5fe614ed40111f391f4b1f96226"
+  }
+}

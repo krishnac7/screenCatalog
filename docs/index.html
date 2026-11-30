@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="LtGzg3Ria7KjgJbszmcUAc8snwNhlap0a3rkDd97QNc" />
+  <title>screenCatalog: Headless Flutter Screen Catalog, Visual Diffs &amp; Store Screenshots</title>
+  <meta name="description" content="Inspect registered Flutter screens, states, themes, phone/tablet layouts, and visual diffs inside flutter test in ~15s without a simulator. Save coding-agent vision tokens with one contact sheet and compact manifest.json.">
+  <link rel="canonical" href="https://screencatalog.krishnac7.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://screencatalog.krishnac7.com/">
+  <meta property="og:title" content="screenCatalog: Inspect Flutter Screens &amp; Visual Diffs in 15s, No Simulator">
+  <meta property="og:description" content="Render Flutter screen matrices in ~15s inside flutter test. Save LLM vision tokens with one contact sheet, visual pixel diffs, and manifest.json.">
+  <meta property="og:image" content="https://screencatalog.krishnac7.com/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="screenCatalog: Inspect Flutter Screens &amp; Visual Diffs in 15s, No Simulator">
+  <meta name="twitter:description" content="Render Flutter screens, states, themes, and store screenshots inside flutter test in ~15s without a simulator.">
+  <meta name="twitter:image" content="https://screencatalog.krishnac7.com/og-card.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "screenCatalog",
+    "alternateName": "screen_catalog",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "macOS, Linux, Windows",
+    "softwareVersion": "0.2.1",
+    "license": "https://opensource.org/licenses/BSD-3-Clause",
+    "url": "https://screencatalog.krishnac7.com/",
+    "codeRepository": "https://github.com/krishnac7/screenCatalog",
+    "programmingLanguage": "Dart",
+    "description": "Render Flutter screens, states, themes, devices, and store screenshots inside flutter test without a simulator. Outputs PNG frames, contact sheets, offline HTML galleries, baseline diffs, and machine-readable JSON.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --ink: #14171a;
+      --muted: #52606d;
+      --border: #e2e8f0;
+      --accent: #1d6f42;
+      --accent-ink: #ffffff;
+      --code-bg: #f1f5f9;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --surface: #161b22;
+        --ink: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --accent: #3fb950;
+        --accent-ink: #0d1117;
+        --code-bg: #1c2128;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 2.25rem; }
+    .brand { font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--ink); }
+    nav { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.95rem; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--ink); text-decoration: underline; }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); line-height: 1.18; margin: 0 0 0.75rem; }
+    .lead { font-size: 1.12rem; color: var(--muted); max-width: 46rem; margin: 0 0 1.5rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
+    .btn {
+      display: inline-block; padding: 0.65rem 1.15rem; border-radius: 8px;
+      font-weight: 600; text-decoration: none; border: 1px solid var(--border);
+      color: var(--ink); background: var(--surface);
+    }
+    .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .hero-img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); display: block; margin-bottom: 2.5rem; }
+    h2 { font-size: 1.4rem; margin: 2.5rem 0 0.75rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem; }
+    .card h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; overflow-x: auto; font-size: 0.9rem; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    th, td { text-align: left; padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--border); font-size: 0.94rem; vertical-align: top; }
+    th { background: var(--code-bg); }
+    ul { padding-left: 1.25rem; }
+    li { margin-bottom: 0.4rem; }
+    footer { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">screenCatalog</a>
+      <nav>
+        <a href="demo/">Live 48-Frame Demo</a>
+        <a href="https://github.com/krishnac7/screenCatalog">GitHub</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="llms-full.txt">llms-full.txt</a>
+        <a href="https://github.com/krishnac7/screenCatalog/blob/main/skills/screen-catalog/SKILL.md">Agent Skill</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Inspect Flutter Screens &amp; Visual Diffs in ~15s, No Simulator</h1>
+      <p class="lead">
+        Replace minutes of simulator clicks and dozens of vision-token-heavy screenshots with a single ~15-second <code>flutter test</code> pass (48 example frames in 14.8s on Apple Silicon). Coding agents inspect one contact sheet and compact <code>manifest.json</code> so they only open the single changed or failing frame. Flutter SDK only at runtime.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn primary" href="demo/">Browse Live 48-Frame Gallery</a>
+        <a class="btn" href="https://github.com/krishnac7/screenCatalog">View on GitHub (v0.2.1)</a>
+        <a class="btn" href="https://github.com/krishnac7/screenCatalog/releases/tag/v0.2.1">Release Assets</a>
+      </div>
+
+      <img class="hero-img" src="og-card.png" width="1280" height="640" alt="screen_catalog rendering light and dark Flutter screens across devices inside flutter test">
+
+      <h2>Feature Showcase</h2>
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));">
+        <div class="card">
+          <h3>Contact Sheet Across Devices &amp; Themes</h3>
+          <img class="hero-img" style="margin:0.65rem 0 0.5rem;" src="assets/showcase/01-all-screens-contact-sheet.png" width="1270" height="760" alt="screenCatalog contact sheet across phone and tablet in light and dark mode">
+          <p>Render every screen across light/dark mode and phone/tablet sizes in one pass.</p>
+        </div>
+        <div class="card">
+          <h3>Golden Baseline &amp; Pixel Diff Overlay</h3>
+          <img class="hero-img" style="margin:0.65rem 0 0.5rem;" src="assets/showcase/02-golden-diff-boxes.png" width="1270" height="760" alt="screenCatalog golden baseline comparison and magenta pixel diff overlay">
+          <p>Spot exact UI regressions with side-by-side baseline comparisons and <code>--fail-on-diff</code>.</p>
+        </div>
+        <div class="card">
+          <h3>State Matrix &amp; Frame Inspector</h3>
+          <img class="hero-img" style="margin:0.65rem 0 0.5rem;" src="assets/showcase/03-frame-inspector-states.png" width="1270" height="760" alt="screenCatalog state matrix across default, empty, long, and offline states">
+          <p>Verify populated, empty, long-text, and offline error states without a live backend.</p>
+        </div>
+        <div class="card">
+          <h3>Zero-Simulator CI &amp; Agent JSON</h3>
+          <img class="hero-img" style="margin:0.65rem 0 0.5rem;" src="assets/showcase/04-zero-simulator-ci-agent.png" width="1270" height="760" alt="screenCatalog JSON output, exit codes 0-5, and whole-app overview">
+          <p>Deterministic exit codes (0 to 5), overflow warnings, and structured JSON that saves agent vision tokens.</p>
+        </div>
+      </div>
+
+      <h2>3-Step Quickstart</h2>
+      <pre><code>git clone https://github.com/krishnac7/screenCatalog.git
+cd screenCatalog/example
+flutter pub get
+dart run screen_catalog --state all --frame</code></pre>
+      <p>
+        Outputs <code>build/screen_catalog/contact_sheet.png</code>, an offline HTML viewer
+        (<code>index.html</code>), per-frame PNGs, and a machine-readable <code>manifest.json</code>.
+      </p>
+
+      <h2>What It Gives You</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Multi-Axis Matrix</h3>
+          <p>Capture light/dark themes, phone/tablet/Android sizes, locales, text scales, and state overrides in one run.</p>
+        </div>
+        <div class="card">
+          <h3>Offline HTML Gallery &amp; Diffs</h3>
+          <p>Inspect Current, Baseline, Magenta Diff, and Split views in a self-contained HTML gallery with zero external requests.</p>
+        </div>
+        <div class="card">
+          <h3>Store-Ready Screenshots</h3>
+          <p>Emit exact 24-bit RGB App Store &amp; Google Play sizes into fastlane <code>deliver</code> and <code>supply</code> folders.</p>
+        </div>
+        <div class="card">
+          <h3>Agent &amp; CI Ready (<code>--json</code>)</h3>
+          <p>Fail-closed exit codes (0 to 5), <code>--changed</code> git scoping, layout overflow warnings, and a standard <code>SKILL.md</code>.</p>
+        </div>
+      </div>
+
+      <h2>Use with AI Coding Agents</h2>
+      <pre><code>npx skills add krishnac7/screenCatalog</code></pre>
+      <p>
+        Or read <a href="llms.txt"><code>llms.txt</code></a> / <a href="llms-full.txt"><code>llms-full.txt</code></a>
+        for full CLI flags, exit codes, and catalog authoring patterns.
+      </p>
+
+      <h2>How It Compares</h2>
+      <table>
+        <thead>
+          <tr><th>Tool</th><th>Execution</th><th>Focus</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>screenCatalog</strong></td><td>Headless <code>flutter test</code> (Flutter SDK only at runtime)</td><td>Whole-app screen/state matrix, contact sheets, offline HTML gallery, diffs, store shots, JSON</td></tr>
+          <tr><td>Widgetbook / Monarch</td><td>Live app / dedicated host runner</td><td>Interactive widget story exploration with knobs</td></tr>
+          <tr><td>Alchemist / Golden Toolkit</td><td><code>flutter test</code></td><td>Strict pixel-assertion golden tests</td></tr>
+          <tr><td>Patrol / Runtime MCP</td><td>Running emulator / VM Service</td><td>Live E2E interaction and runtime widget tree inspection</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Honest Limits</h2>
+      <ul>
+        <li>Renders run inside <code>flutter_tester</code> (software rasterizer), not Impeller on physical iOS/Android hardware.</li>
+        <li>Native platform views (maps, web views, camera, video, Rive, shaders) appear as labelled or generated stand-ins; every substitution is recorded in <code>manifest.json</code>.</li>
+        <li>Dependencies initialized inside <code>main()</code> before <code>runApp</code> need fixture fakes in <code>wrap</code>, <code>setUp</code>, or <code>afterMount</code>.</li>
+        <li>Text rasterization differs across macOS and Linux; maintain baselines per OS and Flutter version.</li>
+      </ul>
+    </main>
+
+    <footer>
+      <span>BSD-3-Clause License · Flutter SDK only at runtime</span>
+      <span><a href="https://github.com/krishnac7/screenCatalog/blob/main/SECURITY.md">Security</a> · <a href="https://github.com/krishnac7/screenCatalog/blob/main/CONTRIBUTING.md">Contributing</a></span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,191 @@
+[
+  {
+    "run": 1,
+    "jobs": 1,
+    "frames": 144,
+    "timing": {
+      "tool_ms": 320,
+      "boot_ms": 1697,
+      "frames_ms": 31034,
+      "sheet_ms": 2107,
+      "wall_ms": 36111,
+      "jobs": 1
+    },
+    "external_wall_ms": 36243,
+    "phases_us": {
+      "settle_us": 944301,
+      "raster_us": 681038,
+      "readback_us": 655763,
+      "png_us": 14150531,
+      "hash_us": 10925082
+    }
+  },
+  {
+    "run": 1,
+    "jobs": 2,
+    "frames": 144,
+    "timing": {
+      "tool_ms": 353,
+      "boot_ms": 1939,
+      "frames_ms": 36928,
+      "sheet_ms": 2679,
+      "wall_ms": 24194,
+      "jobs": 2
+    },
+    "external_wall_ms": 24451,
+    "phases_us": {
+      "settle_us": 1483591,
+      "raster_us": 836141,
+      "readback_us": 823233,
+      "png_us": 15675276,
+      "hash_us": 12331369
+    }
+  },
+  {
+    "run": 1,
+    "jobs": 4,
+    "frames": 144,
+    "timing": {
+      "tool_ms": 409,
+      "boot_ms": 3037,
+      "frames_ms": 56548,
+      "sheet_ms": 2507,
+      "wall_ms": 20940,
+      "jobs": 4
+    },
+    "external_wall_ms": 21188,
+    "phases_us": {
+      "settle_us": 2903937,
+      "raster_us": 2476108,
+      "readback_us": 1014165,
+      "png_us": 19606129,
+      "hash_us": 16566600
+    }
+  },
+  {
+    "run": 2,
+    "jobs": 1,
+    "frames": 144,
+    "timing": {
+      "tool_ms": 333,
+      "boot_ms": 1766,
+      "frames_ms": 30881,
+      "sheet_ms": 2485,
+      "wall_ms": 36423,
+      "jobs": 1
+    },
+    "external_wall_ms": 36625,
+    "phases_us": {
+      "settle_us": 1013876,
+      "raster_us": 694205,
+      "readback_us": 645948,
+      "png_us": 14284499,
+      "hash_us": 10851353
+    }
+  },
+  {
+    "run": 2,
+    "jobs": 2,
+    "frames": 144,
+    "timing": {
+      "tool_ms": 356,
+      "boot_ms": 2089,
+      "frames_ms": 35630,
+      "sheet_ms": 2075,
+      "wall_ms": 22904,
+      "jobs": 2
+    },
+    "external_wall_ms": 23119,
+    "phases_us": {
+      "settle_us": 1406878,
+      "raster_us": 808445,
+      "readback_us": 705452,
+      "png_us": 15624429,
+      "hash_us": 12026483
+    }
+  },
+  {
+    "run": 2,
+    "jobs": 4,
+    "frames": 144,
+    "timing": {
+      "tool_ms": 326,
+      "boot_ms": 2101,
+      "frames_ms": 56217,
+      "sheet_ms": 2760,
+      "wall_ms": 20163,
+      "jobs": 4
+    },
+    "external_wall_ms": 20303,
+    "phases_us": {
+      "settle_us": 2888648,
+      "raster_us": 1368105,
+      "readback_us": 1142879,
+      "png_us": 21521811,
+      "hash_us": 18296381
+    }
+  },
+  {
+    "run": 3,
+    "jobs": 1,
+    "frames": 144,
+    "timing": {
+      "tool_ms": 354,
+      "boot_ms": 2044,
+      "frames_ms": 37886,
+      "sheet_ms": 3354,
+      "wall_ms": 45026,
+      "jobs": 1
+    },
+    "external_wall_ms": 45304,
+    "phases_us": {
+      "settle_us": 1161482,
+      "raster_us": 814078,
+      "readback_us": 771191,
+      "png_us": 17198732,
+      "hash_us": 13008088
+    }
+  },
+  {
+    "run": 3,
+    "jobs": 2,
+    "frames": 144,
+    "timing": {
+      "tool_ms": 459,
+      "boot_ms": 3203,
+      "frames_ms": 68913,
+      "sheet_ms": 5260,
+      "wall_ms": 44877,
+      "jobs": 2
+    },
+    "external_wall_ms": 45467,
+    "phases_us": {
+      "settle_us": 3186464,
+      "raster_us": 1735610,
+      "readback_us": 1684987,
+      "png_us": 28665714,
+      "hash_us": 20705289
+    }
+  },
+  {
+    "run": 3,
+    "jobs": 4,
+    "frames": 144,
+    "timing": {
+      "tool_ms": 628,
+      "boot_ms": 4826,
+      "frames_ms": 138487,
+      "sheet_ms": 3569,
+      "wall_ms": 46308,
+      "jobs": 4
+    },
+    "external_wall_ms": 46916,
+    "phases_us": {
+      "settle_us": 10150819,
+      "raster_us": 4796803,
+      "readback_us": 3737956,
+      "png_us": 48600724,
+      "hash_us": 37231576
+    }
+  }
+]
